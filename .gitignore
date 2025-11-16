@@ -1,0 +1,58 @@
+# Python编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境
+venv/
+env/
+ENV/
+.venv/
+
+# 敏感配置文件
+.env
+config/encryption.key
+*.key
+
+# 数据库文件
+data/*.db
+data/*.db-journal
+data/*.sqlite
+data/*.sqlite3
+
+# 日志文件
+logs/*.log
+logs/*.log.*
+
+# 测试覆盖率报告
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+
+# IDE配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 报告文件
+reports/*.txt
+reports/*.json
+reports/*.html
+
+# 临时文件
+*.tmp
+*.bak
+temp/
+
+# 分发文件
+dist/
+build/
+*.egg-info/

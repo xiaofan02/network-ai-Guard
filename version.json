@@ -1,0 +1,25 @@
+{
+    "version": "1.0.0",
+    "codename": "AI-NET-Guard",
+    "slogan": "把网络交给AI，把周末留给自己",
+    "release_date": "2025-01-15",
+    "stage": "Phase1-CoreFeatures",
+    "build": "20250115001",
+    "features": [
+        "设备管理模块",
+        "监控仪表盘模块",
+        "AI命令生成模块",
+        "加密安全模块"
+    ],
+    "performance": {
+        "max_devices": 2000,
+        "monitor_interval": 30,
+        "page_load_target": 800,
+        "api_response_target": 200
+    },
+    "compatibility": {
+        "python": ">=3.9",
+        "database": "SQLite3",
+        "browsers": ["Chrome >= 90", "Firefox >= 88", "Edge >= 90"]
+    }
+}

@@ -1,0 +1,352 @@
+/* ========================================
+   AI-NET-Guard 深色科技风格样式表
+   ======================================== */
+
+/* 全局变量定义 */
+:root {
+    /* 深色主题颜色 */
+    --bg-primary: #0a0e27;  /* 主背景色（深蓝黑） */
+    --bg-secondary: #1a1f3a;  /* 次背景色（深蓝） */
+    --bg-tertiary: #252b48;  /* 第三背景色 */
+    --text-primary: #e4e9f7;  /* 主文本色（浅色） */
+    --text-secondary: #9fa6bc;  /* 次文本色（灰色） */
+
+    /* 强调色 */
+    --accent-blue: #4a9eff;  /* 蓝色强调 */
+    --accent-green: #2ecc71;  /* 绿色强调 */
+    --accent-red: #e74c3c;  /* 红色强调 */
+    --accent-orange: #f39c12;  /* 橙色强调 */
+    --accent-purple: #9b59b6;  /* 紫色强调 */
+
+    /* 状态颜色 */
+    --status-online: #2ecc71;  /* 在线状态 */
+    --status-offline: #e74c3c;  /* 离线状态 */
+    --status-warning: #f39c12;  /* 警告状态 */
+
+    /* 边框和阴影 */
+    --border-color: #2a3152;  /* 边框颜色 */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);  /* 小阴影 */
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);  /* 中阴影 */
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);  /* 大阴影 */
+
+    /* 动画时间 */
+    --transition-fast: 0.2s;  /* 快速动画 */
+    --transition-normal: 0.3s;  /* 正常动画 */
+}
+
+/* 全局样式重置 */
+* {
+    margin: 0;  /* 清除外边距 */
+    padding: 0;  /* 清除内边距 */
+    box-sizing: border-box;  /* 边框盒模型 */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  /* 字体族 */
+    background-color: var(--bg-primary);  /* 背景色 */
+    color: var(--text-primary);  /* 文本色 */
+    line-height: 1.6;  /* 行高 */
+    overflow-x: hidden;  /* 隐藏横向滚动条 */
+}
+
+/* ==================== 侧边栏样式 ==================== */
+.sidebar {
+    position: fixed;  /* 固定定位 */
+    left: 0;  /* 靠左 */
+    top: 0;  /* 靠顶部 */
+    width: 260px;  /* 宽度 */
+    height: 100vh;  /* 全屏高度 */
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);  /* 渐变背景 */
+    border-right: 1px solid var(--border-color);  /* 右边框 */
+    display: flex;  /* 弹性布局 */
+    flex-direction: column;  /* 垂直方向 */
+    box-shadow: var(--shadow-md);  /* 阴影 */
+    z-index: 1000;  /* 层级 */
+}
+
+.sidebar-header {
+    padding: 30px 20px;  /* 内边距 */
+    border-bottom: 1px solid var(--border-color);  /* 底部边框 */
+}
+
+.logo {
+    font-size: 24px;  /* 字体大小 */
+    font-weight: 700;  /* 粗体 */
+    color: var(--accent-blue);  /* 蓝色 */
+    margin-bottom: 8px;  /* 下边距 */
+    display: flex;  /* 弹性布局 */
+    align-items: center;  /* 垂直居中 */
+    gap: 12px;  /* 间距 */
+}
+
+.slogan {
+    font-size: 12px;  /* 字体大小 */
+    color: var(--text-secondary);  /* 灰色文本 */
+    font-style: italic;  /* 斜体 */
+}
+
+.sidebar-nav {
+    flex: 1;  /* 占据剩余空间 */
+    padding: 20px 0;  /* 内边距 */
+    overflow-y: auto;  /* 垂直滚动 */
+}
+
+.nav-item {
+    display: flex;  /* 弹性布局 */
+    align-items: center;  /* 垂直居中 */
+    padding: 14px 20px;  /* 内边距 */
+    color: var(--text-secondary);  /* 文本色 */
+    text-decoration: none;  /* 无下划线 */
+    transition: all var(--transition-fast);  /* 过渡动画 */
+    border-left: 3px solid transparent;  /* 左边框（透明） */
+    gap: 12px;  /* 间距 */
+}
+
+.nav-item i {
+    font-size: 18px;  /* 图标大小 */
+    width: 24px;  /* 图标宽度 */
+}
+
+.nav-item:hover {
+    background-color: rgba(74, 158, 255, 0.1);  /* 悬停背景 */
+    color: var(--accent-blue);  /* 悬停文本色 */
+}
+
+.nav-item.active {
+    background-color: rgba(74, 158, 255, 0.15);  /* 激活背景 */
+    color: var(--accent-blue);  /* 激活文本色 */
+    border-left-color: var(--accent-blue);  /* 激活左边框 */
+}
+
+.sidebar-footer {
+    padding: 20px;  /* 内边距 */
+    border-top: 1px solid var(--border-color);  /* 顶部边框 */
+    text-align: center;  /* 居中对齐 */
+    font-size: 12px;  /* 字体大小 */
+    color: var(--text-secondary);  /* 文本色 */
+}
+
+.version {
+    margin-bottom: 4px;  /* 下边距 */
+}
+
+/* ==================== 主内容区样式 ==================== */
+.main-content {
+    margin-left: 260px;  /* 左边距（侧边栏宽度） */
+    min-height: 100vh;  /* 最小高度 */
+    background-color: var(--bg-primary);  /* 背景色 */
+}
+
+.topbar {
+    background-color: var(--bg-secondary);  /* 背景色 */
+    border-bottom: 1px solid var(--border-color);  /* 底部边框 */
+    padding: 20px 30px;  /* 内边距 */
+    display: flex;  /* 弹性布局 */
+    justify-content: space-between;  /* 两端对齐 */
+    align-items: center;  /* 垂直居中 */
+    box-shadow: var(--shadow-sm);  /* 阴影 */
+}
+
+#page-title {
+    font-size: 24px;  /* 字体大小 */
+    font-weight: 600;  /* 半粗体 */
+}
+
+.topbar-right {
+    display: flex;  /* 弹性布局 */
+    align-items: center;  /* 垂直居中 */
+    gap: 24px;  /* 间距 */
+}
+
+.status-indicator {
+    display: flex;  /* 弹性布局 */
+    align-items: center;  /* 垂直居中 */
+    gap: 8px;  /* 间距 */
+    font-size: 14px;  /* 字体大小 */
+}
+
+.status-dot {
+    width: 10px;  /* 宽度 */
+    height: 10px;  /* 高度 */
+    border-radius: 50%;  /* 圆形 */
+    animation: pulse 2s infinite;  /* 脉冲动画 */
+}
+
+.status-dot.online {
+    background-color: var(--status-online);  /* 在线状态颜色 */
+    box-shadow: 0 0 10px var(--status-online);  /* 发光效果 */
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }  /* 完全不透明 */
+    50% { opacity: 0.5; }  /* 半透明 */
+}
+
+.connection-status {
+    display: flex;  /* 弹性布局 */
+    align-items: center;  /* 垂直居中 */
+    gap: 8px;  /* 间距 */
+    font-size: 14px;  /* 字体大小 */
+}
+
+/* ==================== 内容区样式 ==================== */
+.content-wrapper {
+    padding: 30px;  /* 内边距 */
+}
+
+.page-content {
+    display: none;  /* 默认隐藏 */
+}
+
+.page-content.active {
+    display: block;  /* 激活时显示 */
+    animation: fadeIn 0.3s;  /* 淡入动画 */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }  /* 起始状态 */
+    to { opacity: 1; transform: translateY(0); }  /* 结束状态 */
+}
+
+/* ==================== 统计卡片样式 ==================== */
+.stats-row {
+    display: grid;  /* 网格布局 */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  /* 自适应列 */
+    gap: 24px;  /* 间距 */
+    margin-bottom: 30px;  /* 下边距 */
+}
+
+.stat-card {
+    background-color: var(--bg-secondary);  /* 背景色 */
+    border: 1px solid var(--border-color);  /* 边框 */
+    border-radius: 12px;  /* 圆角 */
+    padding: 24px;  /* 内边距 */
+    display: flex;  /* 弹性布局 */
+    align-items: center;  /* 垂直居中 */
+    gap: 20px;  /* 间距 */
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);  /* 过渡动画 */
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);  /* 悬停上移 */
+    box-shadow: var(--shadow-md);  /* 悬停阴影 */
+}
+
+.stat-icon {
+    width: 60px;  /* 宽度 */
+    height: 60px;  /* 高度 */
+    border-radius: 12px;  /* 圆角 */
+    display: flex;  /* 弹性布局 */
+    align-items: center;  /* 垂直居中 */
+    justify-content: center;  /* 水平居中 */
+    font-size: 28px;  /* 图标大小 */
+}
+
+.stat-icon.blue { background: rgba(74, 158, 255, 0.2); color: var(--accent-blue); }  /* 蓝色图标 */
+.stat-icon.green { background: rgba(46, 204, 113, 0.2); color: var(--accent-green); }  /* 绿色图标 */
+.stat-icon.red { background: rgba(231, 76, 60, 0.2); color: var(--accent-red); }  /* 红色图标 */
+.stat-icon.orange { background: rgba(243, 156, 18, 0.2); color: var(--accent-orange); }  /* 橙色图标 */
+
+.stat-value {
+    font-size: 32px;  /* 字体大小 */
+    font-weight: 700;  /* 粗体 */
+    margin-bottom: 4px;  /* 下边距 */
+}
+
+.stat-label {
+    font-size: 14px;  /* 字体大小 */
+    color: var(--text-secondary);  /* 文本色 */
+}
+
+/* ==================== 图表卡片样式 ==================== */
+.charts-row {
+    display: grid;  /* 网格布局 */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));  /* 自适应列 */
+    gap: 24px;  /* 间距 */
+    margin-bottom: 30px;  /* 下边距 */
+}
+
+.chart-card {
+    background-color: var(--bg-secondary);  /* 背景色 */
+    border: 1px solid var(--border-color);  /* 边框 */
+    border-radius: 12px;  /* 圆角 */
+    padding: 24px;  /* 内边距 */
+}
+
+.chart-title {
+    font-size: 18px;  /* 字体大小 */
+    font-weight: 600;  /* 半粗体 */
+    margin-bottom: 20px;  /* 下边距 */
+    color: var(--text-primary);  /* 文本色 */
+}
+
+/* ==================== 表格卡片样式 ==================== */
+.table-card {
+    background-color: var(--bg-secondary);  /* 背景色 */
+    border: 1px solid var(--border-color);  /* 边框 */
+    border-radius: 12px;  /* 圆角 */
+    padding: 24px;  /* 内边距 */
+}
+
+.card-header {
+    display: flex;  /* 弹性布局 */
+    justify-content: space-between;  /* 两端对齐 */
+    align-items: center;  /* 垂直居中 */
+    margin-bottom: 20px;  /* 下边距 */
+}
+
+.table-responsive {
+    overflow-x: auto;  /* 横向滚动 */
+}
+
+.data-table {
+    width: 100%;  /* 全宽 */
+    border-collapse: collapse;  /* 边框合并 */
+}
+
+.data-table th {
+    background-color: var(--bg-tertiary);  /* 表头背景 */
+    padding: 12px 16px;  /* 内边距 */
+    text-align: left;  /* 左对齐 */
+    font-weight: 600;  /* 半粗体 */
+    font-size: 14px;  /* 字体大小 */
+    color: var(--text-secondary);  /* 文本色 */
+    border-bottom: 1px solid var(--border-color);  /* 底部边框 */
+}
+
+.data-table td {
+    padding: 12px 16px;  /* 内边距 */
+    border-bottom: 1px solid var(--border-color);  /* 底部边框 */
+    font-size: 14px;  /* 字体大小 */
+}
+
+.data-table tr:hover {
+    background-color: rgba(74, 158, 255, 0.05);  /* 悬停背景 */
+}
+
+/* ==================== 按钮样式 ==================== */
+.btn {
+    padding: 10px 20px;  /* 内边距 */
+    border: none;  /* 无边框 */
+    border-radius: 6px;  /* 圆角 */
+    font-size: 14px;  /* 字体大小 */
+    font-weight: 600;  /* 半粗体 */
+    cursor: pointer;  /* 手型光标 */
+    transition: all var(--transition-fast);  /* 过渡动画 */
+}
+
+.btn-primary {
+    background-color: var(--accent-blue);  /* 蓝色背景 */
+    color: white;  /* 白色文本 */
+}
+
+.btn-primary:hover {
+    background-color: #3a8eef;  /* 悬停时深色 */
+    transform: translateY(-2px);  /* 悬停上移 */
+    box-shadow: var(--shadow-sm);  /* 悬停阴影 */
+}
+
+/* ==================== 工具类 ==================== */
+.text-center {
+    text-align: center;  /* 居中对齐 */
+}

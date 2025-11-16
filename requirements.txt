@@ -1,0 +1,43 @@
+﻿# Web妗嗘灦鏍稿績渚濊禆
+Flask==3.0.0                    # 杞婚噺绾eb妗嗘灦
+Flask-SocketIO==5.3.5           # WebSocket瀹炴椂鎺ㄩ€佹敮鎸?Flask-CORS==4.0.0               # 璺ㄥ煙璧勬簮鍏变韩鏀寔
+python-socketio==5.10.0         # SocketIO瀹㈡埛绔敮鎸?gevent==23.9.1                  # 楂樻€ц兘寮傛鏈嶅姟鍣?gevent-websocket==0.10.1        # WebSocket鏀寔
+
+# 鏁版嵁搴揙RM
+Flask-SQLAlchemy==3.1.1         # SQLAlchemy Flask闆嗘垚
+SQLAlchemy==2.0.23              # ORM妗嗘灦
+alembic==1.12.1                 # 鏁版嵁搴撹縼绉诲伐鍏?
+# 缃戠粶璁惧杩炴帴
+netmiko==4.3.0                  # 澶氬巶鍟哠SH鑷姩鍖栧簱
+paramiko==3.4.0                 # SSH搴曞眰鍗忚搴?textfsm==1.1.3                  # 鍛戒护杈撳嚭瑙ｆ瀽
+
+# 鍔犲瘑瀹夊叏
+cryptography==41.0.7            # Fernet瀵圭О鍔犲瘑鏍稿績搴?bcrypt==4.1.1                   # 瀵嗙爜鍝堝笇鍔犲瘑
+
+# AI鎺ュ彛鏀寔
+openai==1.3.7                   # OpenAI瀹樻柟SDK
+requests==2.31.0                # HTTP璇锋眰搴擄紙鑷畾涔堿PI锛?httpx==0.25.2                   # 寮傛HTTP瀹㈡埛绔?
+# 鏁版嵁澶勭悊
+pandas==2.1.4                   # 鏁版嵁鍒嗘瀽澶勭悊
+numpy==1.26.2                   # 绉戝璁＄畻搴?
+# 浠诲姟璋冨害
+APScheduler==3.10.4             # 瀹氭椂浠诲姟璋冨害鍣?
+# 鏃ュ織澶勭悊
+python-json-logger==2.0.7       # JSON鏍煎紡鏃ュ織
+loguru==0.7.2                   # 绠€鍖栨棩蹇楄褰?
+# 鎬ц兘鐩戞帶
+psutil==5.9.6                   # 绯荤粺璧勬簮鐩戞帶
+py-cpuinfo==9.0.0               # CPU淇℃伅鑾峰彇
+
+# 宸ュ叿搴?python-dotenv==1.0.0            # 鐜鍙橀噺绠＄悊
+pytz==2023.3.post1              # 鏃跺尯澶勭悊
+python-dateutil==2.8.2          # 鏃ユ湡澶勭悊
+colorama==0.4.6                 # 缁堢褰╄壊杈撳嚭
+
+# 娴嬭瘯妗嗘灦
+pytest==7.4.3                   # 鍗曞厓娴嬭瘯妗嗘灦
+pytest-cov==4.1.0               # 浠ｇ爜瑕嗙洊鐜?pytest-flask==1.3.0             # Flask娴嬭瘯鎵╁睍
+pytest-mock==3.12.0             # Mock娴嬭瘯宸ュ叿
+
+# 浠ｇ爜璐ㄩ噺
+black==23.12.0                  # 浠ｇ爜鏍煎紡鍖?flake8==6.1.0                   # 浠ｇ爜妫€鏌?pylint==3.0.3                   # 浠ｇ爜璐ㄩ噺妫€鏌

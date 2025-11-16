@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 网页元信息 -->
+    <meta charset="UTF-8">  <!-- 字符编码 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- 响应式视口 -->
+    <meta name="description" content="AI-NET-Guard - 把网络交给AI，把周末留给自己">  <!-- 网页描述 -->
+    <title>AI-NET-Guard - 智能网络监控运维平台</title>  <!-- 网页标题 -->
+
+    <!-- 引入外部资源 -->
+    <link rel="stylesheet" href="/static/css/style.css">  <!-- 主样式表 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">  <!-- 图标库 -->
+
+    <!-- 引入图表库 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>  <!-- Chart.js图表库 -->
+
+    <!-- 引入Socket.IO（WebSocket支持） -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>  <!-- Socket.IO客户端 -->
+</head>
+<body>
+    <!-- 侧边栏导航 -->
+    <div class="sidebar">  <!-- 侧边栏容器 -->
+        <div class="sidebar-header">  <!-- 侧边栏头部 -->
+            <h1 class="logo">  <!-- Logo标题 -->
+                <i class="fas fa-shield-halved"></i>  <!-- 盾牌图标 -->
+                AI-NET-Guard  <!-- 平台名称 -->
+            </h1>
+            <p class="slogan">把网络交给AI，把周末留给自己</p>  <!-- 平台口号 -->
+        </div>
+
+        <nav class="sidebar-nav">  <!-- 导航菜单 -->
+            <a href="#dashboard" class="nav-item active" data-page="dashboard">  <!-- 仪表盘链接 -->
+                <i class="fas fa-chart-line"></i>  <!-- 图标 -->
+                <span>监控仪表盘</span>  <!-- 菜单文本 -->
+            </a>
+            <a href="#devices" class="nav-item" data-page="devices">  <!-- 设备管理链接 -->
+                <i class="fas fa-server"></i>  <!-- 图标 -->
+                <span>设备管理</span>  <!-- 菜单文本 -->
+            </a>
+            <a href="#ai-command" class="nav-item" data-page="ai-command">  <!-- AI命令生成链接 -->
+                <i class="fas fa-robot"></i>  <!-- 图标 -->
+                <span>AI命令生成</span>  <!-- 菜单文本 -->
+            </a>
+            <a href="#inspection" class="nav-item" data-page="inspection">  <!-- AI巡检链接 -->
+                <i class="fas fa-clipboard-check"></i>  <!-- 图标 -->
+                <span>AI巡检报告</span>  <!-- 菜单文本 -->
+            </a>
+            <a href="#alerts" class="nav-item" data-page="alerts">  <!-- 告警管理链接 -->
+                <i class="fas fa-bell"></i>  <!-- 图标 -->
+                <span>告警管理</span>  <!-- 菜单文本 -->
+            </a>
+            <a href="#ai-config" class="nav-item" data-page="ai-config">  <!-- AI配置链接 -->
+                <i class="fas fa-cog"></i>  <!-- 图标 -->
+                <span>AI配置中心</span>  <!-- 菜单文本 -->
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">  <!-- 侧边栏底部 -->
+            <p class="version">版本 v1.0.0</p>  <!-- 版本信息 -->
+            <p class="build">Phase1-CoreFeatures</p>  <!-- 开发阶段 -->
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content">  <!-- 主内容容器 -->
+        <!-- 顶部栏 -->
+        <div class="topbar">  <!-- 顶部栏容器 -->
+            <div class="topbar-left">  <!-- 左侧区域 -->
+                <h2 id="page-title">监控仪表盘</h2>  <!-- 页面标题 -->
+            </div>
+            <div class="topbar-right">  <!-- 右侧区域 -->
+                <div class="status-indicator">  <!-- 状态指示器 -->
+                    <span class="status-dot online"></span>  <!-- 在线状态点 -->
+                    <span>系统运行正常</span>  <!-- 状态文本 -->
+                </div>
+                <div class="connection-status">  <!-- 连接状态 -->
+                    <i class="fas fa-wifi" id="ws-icon"></i>  <!-- WiFi图标 -->
+                    <span id="ws-status">连接中...</span>  <!-- WebSocket状态 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面内容区域 -->
+        <div class="content-wrapper" id="content">  <!-- 内容包装器 -->
+            <!-- 默认显示仪表盘页面 -->
+            <div id="dashboard-page" class="page-content active">  <!-- 仪表盘页面 -->
+                <!-- 统计卡片行 -->
+                <div class="stats-row">  <!-- 统计卡片行 -->
+                    <div class="stat-card">  <!-- 统计卡片 -->
+                        <div class="stat-icon blue">  <!-- 图标（蓝色） -->
+                            <i class="fas fa-server"></i>  <!-- 服务器图标 -->
+                        </div>
+                        <div class="stat-content">  <!-- 卡片内容 -->
+                            <h3 class="stat-value" id="total-devices">0</h3>  <!-- 统计数值 -->
+                            <p class="stat-label">设备总数</p>  <!-- 统计标签 -->
+                        </div>
+                    </div>
+
+                    <div class="stat-card">  <!-- 统计卡片 -->
+                        <div class="stat-icon green">  <!-- 图标（绿色） -->
+                            <i class="fas fa-check-circle"></i>  <!-- 检查图标 -->
+                        </div>
+                        <div class="stat-content">  <!-- 卡片内容 -->
+                            <h3 class="stat-value" id="online-devices">0</h3>  <!-- 统计数值 -->
+                            <p class="stat-label">在线设备</p>  <!-- 统计标签 -->
+                        </div>
+                    </div>
+
+                    <div class="stat-card">  <!-- 统计卡片 -->
+                        <div class="stat-icon red">  <!-- 图标（红色） -->
+                            <i class="fas fa-exclamation-triangle"></i>  <!-- 警告图标 -->
+                        </div>
+                        <div class="stat-content">  <!-- 卡片内容 -->
+                            <h3 class="stat-value" id="offline-devices">0</h3>  <!-- 统计数值 -->
+                            <p class="stat-label">离线设备</p>  <!-- 统计标签 -->
+                        </div>
+                    </div>
+
+                    <div class="stat-card">  <!-- 统计卡片 -->
+                        <div class="stat-icon orange">  <!-- 图标（橙色） -->
+                            <i class="fas fa-bell"></i>  <!-- 铃铛图标 -->
+                        </div>
+                        <div class="stat-content">  <!-- 卡片内容 -->
+                            <h3 class="stat-value" id="active-alerts">0</h3>  <!-- 统计数值 -->
+                            <p class="stat-label">活动告警</p>  <!-- 统计标签 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表区域 -->
+                <div class="charts-row">  <!-- 图表行 -->
+                    <div class="chart-card">  <!-- 图表卡片 -->
+                        <h3 class="chart-title">设备状态分布</h3>  <!-- 图表标题 -->
+                        <canvas id="deviceStatusChart"></canvas>  <!-- 图表画布 -->
+                    </div>
+
+                    <div class="chart-card">  <!-- 图表卡片 -->
+                        <h3 class="chart-title">厂商分布</h3>  <!-- 图表标题 -->
+                        <canvas id="vendorChart"></canvas>  <!-- 图表画布 -->
+                    </div>
+                </div>
+
+                <!-- 设备列表 -->
+                <div class="table-card">  <!-- 表格卡片 -->
+                    <div class="card-header">  <!-- 卡片头部 -->
+                        <h3>最近监控设备</h3>  <!-- 标题 -->
+                        <button class="btn btn-primary" onclick="loadPage('devices')">查看全部</button>  <!-- 按钮 -->
+                    </div>
+                    <div class="table-responsive">  <!-- 表格响应式容器 -->
+                        <table class="data-table">  <!-- 数据表格 -->
+                            <thead>  <!-- 表头 -->
+                                <tr>
+                                    <th>主机名</th>  <!-- 列标题 -->
+                                    <th>IP地址</th>  <!-- 列标题 -->
+                                    <th>设备类型</th>  <!-- 列标题 -->
+                                    <th>状态</th>  <!-- 列标题 -->
+                                    <th>CPU使用率</th>  <!-- 列标题 -->
+                                    <th>内存使用率</th>  <!-- 列标题 -->
+                                    <th>最后更新</th>  <!-- 列标题 -->
+                                </tr>
+                            </thead>
+                            <tbody id="device-list">  <!-- 表格主体 -->
+                                <tr>
+                                    <td colspan="7" class="text-center">加载中...</td>  <!-- 加载提示 -->
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 其他页面内容（占位符） -->
+            <div id="devices-page" class="page-content">  <!-- 设备管理页面 -->
+                <h2>设备管理页面开发中...</h2>  <!-- 占位文本 -->
+            </div>
+
+            <div id="ai-command-page" class="page-content">  <!-- AI命令生成页面 -->
+                <h2>AI命令生成页面开发中...</h2>  <!-- 占位文本 -->
+            </div>
+
+            <div id="inspection-page" class="page-content">  <!-- AI巡检页面 -->
+                <h2>AI巡检报告页面开发中...</h2>  <!-- 占位文本 -->
+            </div>
+
+            <div id="alerts-page" class="page-content">  <!-- 告警管理页面 -->
+                <h2>告警管理页面开发中...</h2>  <!-- 占位文本 -->
+            </div>
+
+            <div id="ai-config-page" class="page-content">  <!-- AI配置页面 -->
+                <h2>AI配置中心页面开发中...</h2>  <!-- 占位文本 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入主JavaScript文件 -->
+    <script src="/static/js/app.js"></script>  <!-- 应用主脚本 -->
+</body>
+</html>
